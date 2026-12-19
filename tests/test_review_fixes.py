@@ -36,7 +36,7 @@ import pytest  # noqa: E402
 from undertone import art, storage  # noqa: E402
 from undertone.net import Response  # noqa: E402
 
-from tests.test_covers import JPEG, client, fake, sp_track  # noqa: E402,F401
+from test_covers import JPEG, client, fake, sp_track  # noqa: E402,F401
 
 
 def test_art_endpoint_does_not_wait_for_a_download_slot(client, monkeypatch):
@@ -107,7 +107,7 @@ from undertone.sources import transfer  # noqa: E402
 from undertone.sources.base import SourceError  # noqa: E402
 from undertone.web.app import create_app  # noqa: E402
 
-from tests.test_new_sources import TMM, hd, owner  # noqa: E402
+from test_new_sources import TMM, hd, owner  # noqa: E402
 
 
 def test_oversized_csv_field_is_a_clean_400(demo):

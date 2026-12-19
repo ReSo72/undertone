@@ -10,7 +10,7 @@
     <a href="https://discord.gg/4WQdnRy5pq"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&labelColor=0d0d0d"/></a>
     <a href="https://ko-fi.com/eclipsemodsdev"><img alt="Support on Ko-fi" src="https://img.shields.io/badge/Ko--fi-Support-FF6433?style=for-the-badge&logo=kofi&labelColor=0d0d0d"/></a>
     <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-1a1a2e?style=for-the-badge&labelColor=0d0d0d"/></a>
-    <img alt="Release 1.2.0" src="https://img.shields.io/badge/Release-1.2.0-FFD23F?style=for-the-badge&labelColor=0d0d0d"/>
+    <img alt="Release 1.2.1" src="https://img.shields.io/badge/Release-1.2.1-FFD23F?style=for-the-badge&labelColor=0d0d0d"/>
     <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white&labelColor=0d0d0d"/>
   </p>
 
@@ -251,7 +251,7 @@ Optional extras:
 - keychain entries move to the new name;
 - `MOODLIST_DATA` still works, with a warning.
 
-The `moodlist` command and `python moodlist.py` still work for this release and print a deprecation note; they will be removed in 1.2.
+The old `moodlist` command and `moodlist.py` were removed in 1.2. Moving your data and keychain entries over from moodlist still happens by itself.
 
 **Docker (Linux).** Host networking keeps the loopback-only security model and the Spotify redirect working:
 

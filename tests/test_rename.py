@@ -55,10 +55,3 @@ def test_legacy_keychain_entries_move(data_dir, monkeypatch):
     assert (keystore._service(), "anthropic") in store
     assert not any(s.startswith("moodlist:") for s, _ in store)
 
-
-def test_moodlist_alias_still_runs(demo):
-    import os
-    env = dict(os.environ, UNDERTONE_DATA=str(demo), PYTHONIOENCODING="utf-8")
-    r = subprocess.run([sys.executable, str(ROOT / "moodlist.py"), "status"], capture_output=True, text=True,
-                       env=env, cwd=str(ROOT), encoding="utf-8")
-    assert r.returncode == 0 and "now undertone.py" in r.stderr and '"liked_songs": 120' in r.stdout

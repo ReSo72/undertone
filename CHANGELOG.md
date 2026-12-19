@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.1 (2026-12-20)
+
+### Fixed
+- Setlist rows on phones: covers no longer overlap the titles and the remove buttons stay in their rows.
+- The test suite runs on a clean checkout (CI).
+
+### Removed
+- The deprecated `moodlist` command and `moodlist.py` alias (announced in 1.1). Data and keychain migration from moodlist still runs automatically.
+
+### Docs
+- New screenshots with covers and synced lyrics, and a centred README header.
+
 ## 1.2.0 (2026-12-20)
 
 ### Added
@@ -11,6 +23,7 @@
 - **Lyric sources**: synced LRC from LRCLIB is now stored; `.lrc` files next to local songs; **NetEase Cloud Music** (opt-in, unofficial, read-only); YouTube Music synced lines when available. See docs/SOURCES.md for what was considered and rejected.
 - **Song list import** (CSV/TSV from transfer tools or `Artist - Title` lines, under Settings → Music sources → Local music folder; a folder rescan keeps them) and a **Transfer CSV** export for other music services via transfer tools like TuneMyMusic or Soundiiz.
 - **Local setup**: detection of Claude Code, Ollama and LM Studio with status, *Test connection*, exact fixes and copy buttons (never probes in hosted mode); local folder check (readable, supported files by type, `.lrc` files, unsupported formats) and Music folder suggestions; numbered phone pairing steps; docs/SETUP-LOCAL.md.
+
 
 ## 1.1.0 (2026-12-19): Renamed to Undertone, multi-platform
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "undertone"
-version = "1.2.0"
+version = "1.2.1"
 description = "Local-first app that builds playlists from what your songs mean, across Spotify, YouTube Music, Apple Music, TIDAL, Last.fm and local files."
 readme = "README.md"
 license = "MIT"
@@ -38,7 +38,6 @@ dev = ["pytest>=8", "httpx2; python_version >= '3.11'", "httpx>=0.27; python_ver
 
 [project.scripts]
 undertone = "undertone.cli:main"
-moodlist = "undertone.cli:legacy_main"  # deprecated alias, removed in 1.2
 
 [tool.setuptools.packages.find]
 where = ["src"]
