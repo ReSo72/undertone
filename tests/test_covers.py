@@ -359,7 +359,7 @@ def test_backfill_spotify_429_then_fallback_to_liked_songs(data_dir, http):
 
 
 def test_backfill_youtube_respects_quota(data_dir, http):
-    from tests.test_sources import connect_oauth
+    from test_sources import connect_oauth
     from undertone.sources import youtube
     connect_oauth("youtube")
     con = storage.connect()

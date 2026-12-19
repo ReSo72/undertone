@@ -232,7 +232,8 @@ def test_m3u8_skips_paths_with_newlines_and_outside_the_folder(tmp_path):
 
 def test_scan_skips_links_and_hosted_refuses_system_folders(tmp_path):
     from pathlib import Path
-    for p in ("/", "/proc", "/sys/class", "/etc", "C:/"):
+    import os
+    for p in ("/", "/proc", "/sys/class", "/etc") + (("C:/",) if os.name == "nt" else ()):   # a drive root only exists on Windows
         assert _system_folder(Path(p)), p
     assert not _system_folder(tmp_path)
 
