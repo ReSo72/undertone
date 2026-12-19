@@ -22,7 +22,8 @@
     <a href="#using-it-on-your-phone">Phone</a> •
     <a href="#hosting-it-cloudflare-access">Hosting</a> •
     <a href="#privacy">Privacy</a> •
-    <a href="#licence">Licence</a>
+    <a href="#licence">Licence</a> •
+    <a href="#credits">Credits</a>
   </p>
 </div>
 
@@ -71,6 +72,7 @@ Created by **ReSo7200**: [git.eclipsemods.com/ReSo7200](https://git.eclipsemods.
 - [How it works](#how-it-works)
 - [Development](#development)
 - [Licence](#licence)
+- [Credits](#credits)
 
 ## What you get
 
@@ -434,4 +436,16 @@ How lyric sources and platforms were chosen (and which were rejected): [docs/SOU
 
 Made by [Eclipse Mods](https://eclipsemods.com), created by ReSo7200. MIT, see [LICENSE](LICENSE). Bundled fonts: Readex Pro, Big Shoulders Display and Lalezar, under the SIL Open Font License (`src/undertone/web/static/fonts/OFL-*.txt`).
 
-<img src="docs/screenshots/about-desktop-dark-en.png" width="480" alt="Settings, About: the version, Eclipse Mods with links to eclipsemods.com and the source code, and the creator ReSo7200 with git, GitHub, Discord and Telegram links">
+## Credits
+
+**Undertone** is made by [Eclipse Mods](https://eclipsemods.com) and created by **ReSo7200**.
+
+| | |
+|---|---|
+| Website | [eclipsemods.com](https://eclipsemods.com) |
+| Source code | [git.eclipsemods.com/eclipse/undertone](https://git.eclipsemods.com/eclipse/undertone) · [github.com/ReSo72/undertone](https://github.com/ReSo72/undertone) |
+| ReSo7200 | [Eclipse Git](https://git.eclipsemods.com/ReSo7200) · [GitHub](https://github.com/ReSo72) · [Discord](https://discord.com/users/921662483712864306) · [Telegram](https://t.me/abdul00xa) |
+| Community | [Discord server](https://discord.gg/4WQdnRy5pq) · [Telegram group](https://t.me/EclipseMods_Discussion) · [Telegram channel](https://t.me/Eclipse_mods_a) |
+| Support | [Ko-fi](https://ko-fi.com/eclipsemodsdev) |
+
+The same links are in the app under **Settings → About**.
