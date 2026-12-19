@@ -617,10 +617,9 @@ body.offline main::before { content: ""; display: block; height: 3px; background
   .sheet-cover .btn span { display: none; }
   .sheet-body { grid-template-columns: 22px minmax(0, 1fr); }
   .energy-line { width: 22px; }
-  .srow { grid-template-columns: 28px 2rem minmax(0, 1fr) auto 36px; gap: 6px; }
+  .srow { grid-template-columns: 28px 2rem 30px minmax(0, 1fr) auto 36px; gap: 6px; }
   .srow-handle { width: 28px; }
   .srow-x { width: 36px; }
-  .srow .swatch { display: none; }
   .srow-num { font-size: 1.75rem; }
   .sheet-foot { gap: var(--s-3); }
   .btn-create { width: 100%; }

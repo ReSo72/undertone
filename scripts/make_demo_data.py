@@ -3,8 +3,10 @@
 Used for screenshots, UI development and tests. Nothing here comes from a real
 library or real songs.
 
-    python scripts/make_demo_data.py demo-data [--multi]   # then: UNDERTONE_DATA=demo-data undertone web
+    python scripts/make_demo_data.py demo-data [--multi] [--covers] [--lrc]   # then: UNDERTONE_DATA=demo-data undertone web
     --multi adds songs from YouTube Music, local files and Last.fm plus placeholder connections.
+    --covers gives most songs a generated abstract cover (scripts/demo_covers.py; no real artwork).
+    --lrc gives some songs (English and Arabic) made-up time-synced lyrics.
 """
 from __future__ import annotations
 
@@ -138,6 +140,74 @@ def add_other_platforms(con, rng):
     con.commit()
 
 
+# Made-up synced lyrics (invented lines, nothing from real songs).
+LRC_EN = [["Streetlights hum the hour we used to keep", "I fold the map along the river line",
+           "every window holds a little rain", "and I can't tell the harbour from the sky", "",
+           "So I wait, I wait for the ferry light", "counting boats until the water sleeps",
+           "if you call, I'll leave the porch light on", "the radio still hums our half a song", "",
+           "Paper boats are sailing down the drain", "carry what I never said out loud",
+           "so I wait, I wait for the ferry light", "and the morning finds me waiting still"],
+          ["Coffee on the sill and the city's slow", "I wrote your name in the window frost",
+           "we were louder than the summer then", "now the quiet keeps me company", "",
+           "Hold the line, the morning's coming", "hold the line, it's almost gold",
+           "every street I walk still knows you", "every song still finds the road", "",
+           "Turn the key and let the engine run", "we can be the last ones on the bridge",
+           "hold the line, the morning's coming", "and the light comes back again"]]
+LRC_AR = [["على الشباك مطر وذكرى", "والليل طويل والمدينة نايمة", "تركت الضوء مضاء لمن لا يأتي",
+           "وقلبي يعدّ الأيام", "", "يا بحر خذني لبلادي", "خذني لشارعنا القديم",
+           "هناك ضحكتك صباح العيد", "وهناك الشمس تعرف اسمي", "",
+           "رسالة من بعيد في جيبي", "أقرأها كل مساء", "يا بحر خذني لبلادي", "وخلّي المطر يغنّي"]]
+
+
+def lrc_text(lines: list[str], rng) -> str:
+    t = rng.randint(9, 16) * 1000
+    out = []
+    for ln in lines:
+        out.append(f"[{t // 60000:02d}:{t // 1000 % 60:02d}.{t % 1000 // 10:02d}]{ln}")
+        t += (rng.randint(6, 11) if ln else rng.randint(9, 15)) * 1000 + rng.randint(0, 99) * 10
+    return "\n".join(out)
+
+
+def add_synced_lyrics(con, seed: int):
+    """Demo-only: made-up synced lyrics for the newest songs, the newest Arabic songs and about a quarter of
+    the rest (with plain lyrics found), so the song page shows the timed view."""
+    from undertone import lyrics, storage
+    rng = random.Random(seed * 31 + 1)
+    rows = con.execute("SELECT t.id, t.name FROM tracks t JOIN lyrics l ON l.track_id=t.id "
+                       "WHERE l.status='found' ORDER BY t.added_at DESC").fetchall()
+    is_ar = lambda name: any("\u0600" <= ch <= "\u06ff" for ch in name)
+    pick = [r for r in rows if not is_ar(r["name"])][:3] + [r for r in rows if is_ar(r["name"])][:3]
+    pick += [r for r in rows if r not in pick and rng.random() < 0.25]
+    for i, r in enumerate(pick):
+        lines = LRC_AR[0] if is_ar(r["name"]) else LRC_EN[i % len(LRC_EN)]
+        lrc = lrc_text(lines, rng)
+        storage.save_lyrics(con, r["id"], "found", "lrclib", "[Synthetic demo lyrics]\n" + lyrics.lrc_to_plain(lrc), 1, lrc=lrc)
+    con.commit()
+    return len(pick)
+
+
+def add_covers(con, seed: int, share: float = 0.88):
+    """Demo-only: generated abstract covers (stored like local-file art, so /api/art serves them)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import demo_covers
+    from undertone import art, storage
+    rng = random.Random(seed * 17 + 5)
+    rows = con.execute("SELECT t.id, an.moods FROM tracks t LEFT JOIN analysis an ON an.track_id=t.id").fetchall()
+    n = 0
+    for r in rows:
+        if rng.random() > share:  # a few keep the mood swatch, like songs without a cover
+            continue
+        moods = json.loads(r["moods"]) if r["moods"] else {}
+        top = [m for m, v in sorted(moods.items(), key=lambda kv: -kv[1]) if v] or [rng.choice(list(TITLES))]
+        s = rng.randrange(1 << 30)
+        big = art.store_local(demo_covers.render(300, top[:2], s))
+        small = art.store_local(demo_covers.render(64, top[:2], s))
+        storage.set_art(con, r["id"], big, small)
+        n += 1
+    con.commit()
+    return n
+
+
 def demo_connections(data_dir: Path):
     """Placeholder 'connected' states for screenshots. Fake values; nothing ever calls these services."""
     from undertone import config, keystore
@@ -153,7 +223,7 @@ def demo_connections(data_dir: Path):
                                         "lastfm": {"username": "demo-listener"}}})
 
 
-def main(out_dir: str, n: int = 160, seed: int = 7, multi: bool = False):
+def main(out_dir: str, n: int = 160, seed: int = 7, multi: bool = False, covers: bool = False, lrc: bool = False):
     os.environ["UNDERTONE_DATA"] = str(Path(out_dir).resolve())
     from undertone import analysis, config, storage
     db = config.db_path()
@@ -226,9 +296,14 @@ def main(out_dir: str, n: int = 160, seed: int = 7, multi: bool = False):
     if multi:
         add_other_platforms(con, rng)
         demo_connections(config.data_dir())
+    if lrc:
+        add_synced_lyrics(con, seed)
+    if covers:
+        add_covers(con, seed)
     print(f"demo library with {n} songs written to {config.data_dir()}" + (" (several platforms)" if multi else ""))
 
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    main(args[0] if args else "demo-data", multi="--multi" in sys.argv)
+    main(args[0] if args else "demo-data", multi="--multi" in sys.argv, covers="--covers" in sys.argv,
+         lrc="--lrc" in sys.argv)

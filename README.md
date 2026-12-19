@@ -1,6 +1,34 @@
-# Undertone
+<div align="center">
+  <img src="docs/logo.png" alt="Undertone" width="120" />
+  <h1>Undertone</h1>
+  <p><b>Playlists from what your songs mean.</b><br/>
+  Lyrics-aware setlists from your own library, in English and Arabic, for Spotify, YouTube Music, TIDAL, Apple Music and local files.</p>
 
-**Playlists from what your songs mean.** Undertone reads the lyrics of the songs you love, in any language, and turns a plain request into an ordered playlist on the platform you use.
+  <p>
+    <a href="https://t.me/Eclipse_mods_a"><img alt="Telegram channel" src="https://img.shields.io/badge/Telegram-Announcements-26A5E4?style=for-the-badge&logo=telegram&labelColor=0d0d0d"/></a>
+    <a href="https://t.me/EclipseMods_Discussion"><img alt="Telegram group" src="https://img.shields.io/badge/Telegram-Chat-26A5E4?style=for-the-badge&logo=telegram&labelColor=0d0d0d"/></a>
+    <a href="https://discord.gg/4WQdnRy5pq"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&labelColor=0d0d0d"/></a>
+    <a href="https://ko-fi.com/eclipsemodsdev"><img alt="Support on Ko-fi" src="https://img.shields.io/badge/Ko--fi-Support-FF6433?style=for-the-badge&logo=kofi&labelColor=0d0d0d"/></a>
+    <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-MIT-1a1a2e?style=for-the-badge&labelColor=0d0d0d"/></a>
+    <img alt="Release 1.2.0" src="https://img.shields.io/badge/Release-1.2.0-FFD23F?style=for-the-badge&labelColor=0d0d0d"/>
+    <img alt="Python 3.10+" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white&labelColor=0d0d0d"/>
+  </p>
+
+  <p>
+    <a href="#what-you-get">Features</a> •
+    <a href="#music-platforms">Platforms</a> •
+    <a href="#quick-start">Quick start</a> •
+    <a href="#choosing-an-ai-provider">AI providers</a> •
+    <a href="#using-it-on-your-phone">Phone</a> •
+    <a href="#hosting-it-cloudflare-access">Hosting</a> •
+    <a href="#privacy">Privacy</a> •
+    <a href="#licence">Licence</a>
+  </p>
+</div>
+
+![The setlist builder: a prompt at the top, more matches with song covers on the left, and the setlist sheet with covers, an energy line and a generated tape cover on the right](docs/screenshots/build-desktop-dark-en.png)
+
+Undertone reads the lyrics of the songs you love, in any language, and turns a plain request into an ordered playlist on the platform you use.
 
 It imports the music you've liked from:
 - Spotify;
@@ -20,15 +48,14 @@ Everything runs on your own computer. It's a local web app that also works on yo
 Made by [Eclipse Mods](https://eclipsemods.com). Source code and issues: [git.eclipsemods.com/eclipse/undertone](https://git.eclipsemods.com/eclipse/undertone).
 Created by **ReSo7200**: [git.eclipsemods.com/ReSo7200](https://git.eclipsemods.com/ReSo7200) · GitHub [ReSo72](https://github.com/ReSo72) · Discord [reso7200](https://discord.com/users/921662483712864306) · Telegram [@abdul00xa](https://t.me/abdul00xa).
 
-![The setlist builder: a prompt at the top, more matches on the left, and the setlist sheet with an energy line and a generated tape cover on the right](docs/screenshots/build-desktop-dark-en.png)
-
 <p>
-<img src="docs/screenshots/build-mobile-light-ar.png" width="240" alt="The builder on a phone in Arabic (right-to-left), light theme">
-<img src="docs/screenshots/library-mobile-dark-en.png" width="240" alt="The library on a phone with mood tape labels">
-<img src="docs/screenshots/status-mobile-dark-en.png" width="240" alt="Status: lyrics and analysis coverage, and the background jobs">
+<img src="docs/screenshots/build-mobile-light-ar.png" width="200" alt="The builder on a phone in Arabic (right-to-left), light theme, with song covers in the setlist">
+<img src="docs/screenshots/library-mobile-dark-en.png" width="200" alt="The library on a phone: song covers, platform badges and mood tape labels">
+<img src="docs/screenshots/status-mobile-dark-en.png" width="200" alt="Status: lyrics and analysis coverage, and the background jobs">
+<img src="docs/screenshots/library-empty-mobile-dark-en.png" width="200" alt="The library's empty state when no song matches the search, with a Reset filters button">
 </p>
 
-> The screenshots use a **synthetic demo library**: invented artists, titles and lines, made by `scripts/make_demo_data.py`.
+> The screenshots use a **synthetic demo library**: invented artists, titles and lyrics, and generated abstract covers (no real artwork), made by `scripts/make_demo_data.py`.
 
 ## Contents
 
@@ -60,9 +87,16 @@ Created by **ReSo7200**: [git.eclipsemods.com/ReSo7200](https://git.eclipsemods.
   - analysis status and edited songs.
 
   Each song shows badges for every platform it's on.
+
+  ![The library on desktop: filters on the left, and songs with their covers, platform badges, languages, strongest moods and energy](docs/screenshots/library-desktop-dark-en.png)
 - **Song detail.**
   - Lyrics, with right-to-left layout for Arabic, Hebrew and Persian. Time-synced lyrics show as a list of timed lines (tap a line to copy it; its time opens the song on YouTube Music at that moment when you have it there), with a *Synced* or *Plain* badge, the source with a link, *Copy*, *Find lyrics again*, *Wrong lyrics* (skips that match and tries the next one) and a one-song `.lrc` download.
   - The analysis, a re-analyse button, and editors for moods, themes, energy and languages. Your edits are never overwritten by bulk analysis.
+
+  <p>
+  <img src="docs/screenshots/song-desktop-dark-en.png" width="420" alt="A song page: the cover, synced lyrics with a time for each line, the lyrics tools and the analysis editor">
+  <img src="docs/screenshots/song-arabic-desktop-light-ar.png" width="420" alt="An Arabic song page in the Arabic UI (right-to-left), light theme, with its cover and synced lyrics">
+  </p>
 - **Status.**
   - Coverage dashboard (lyrics found, analysed, by basis, languages, mood distribution).
   - Background jobs (sync, lyrics, analysis) with live progress, stop and resume.
@@ -241,6 +275,8 @@ docker run --rm --network host -v undertone-data:/data undertone
 
 **Settings → AI provider → On this computer** checks Claude Code, Ollama and LM Studio for you: *Detected*, *Not running* or *Not installed*, with *Test connection*, the exact fix and a copy button, and *Use <model>* to switch in one click. A hosted Undertone doesn't look (these need the machine running Undertone) and never touches your network. Step by step: [docs/SETUP-LOCAL.md](docs/SETUP-LOCAL.md).
 
+<img src="docs/screenshots/local-setup-desktop-dark-en.png" width="560" alt="Settings, AI provider, On this computer: Claude Code and Ollama detected (with Use buttons for each model), LM Studio not running with the command to start it">
+
 How analysis calls behave:
 
 - **Batches and validation.** Songs go in batches (default 20 per request, 2 in parallel). Replies are validated and repaired: code fences and stray prose are stripped, values clamped, unknown ids dropped. Songs a model skips are retried one by one.
@@ -385,9 +421,9 @@ src/undertone/
 python -m venv .venv && .venv/bin/pip install -e ".[all,dev]"
 python -m playwright install chromium          # for the browser smoke test (optional)
 pytest                                         # unit, API and headless-browser tests
-python scripts/make_demo_data.py demo-data --multi   # synthetic library from several platforms
+python scripts/make_demo_data.py demo-data --multi --covers --lrc   # synthetic library: several platforms, generated covers, synced lyrics
 UNDERTONE_DATA=demo-data UNDERTONE_LAUNCH_TOKEN=shots undertone web --port 8899
-UNDERTONE_LAUNCH_TOKEN=shots python scripts/screenshots.py http://127.0.0.1:8899 docs/screenshots --quick
+UNDERTONE_LAUNCH_TOKEN=shots python scripts/screenshots.py http://127.0.0.1:8899 docs/screenshots --readme   # the README set
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Tests never call real services: HTTP is faked at `undertone.net.transport`.
@@ -397,3 +433,5 @@ How lyric sources and platforms were chosen (and which were rejected): [docs/SOU
 ## Licence
 
 Made by [Eclipse Mods](https://eclipsemods.com), created by ReSo7200. MIT, see [LICENSE](LICENSE). Bundled fonts: Readex Pro, Big Shoulders Display and Lalezar, under the SIL Open Font License (`src/undertone/web/static/fonts/OFL-*.txt`).
+
+<img src="docs/screenshots/about-desktop-dark-en.png" width="480" alt="Settings, About: the version, Eclipse Mods with links to eclipsemods.com and the source code, and the creator ReSo7200 with git, GitHub, Discord and Telegram links">
