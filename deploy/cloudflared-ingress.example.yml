@@ -1,0 +1,9 @@
+# Fragment for your existing cloudflared tunnel config (e.g. /etc/cloudflared/config.yml).
+# cloudflared runs on the same machine, so undertone trusts 127.0.0.1 (its default trusted_proxies).
+ingress:
+  - hostname: music.example.com
+    service: http://127.0.0.1:8888
+    originRequest:
+      httpHostHeader: music.example.com
+  # ... your other hostnames ...
+  - service: http_status:404

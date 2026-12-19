@@ -1,0 +1,38 @@
+# Private data: library cache, lyrics, Spotify token, settings, API keys
+data/
+*.db
+*.db-wal
+*.db-shm
+token.json
+secrets.json
+.env
+.env.*
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Test and screenshot scratch
+.playwright/
+test-results/
+tests/.tmp/
+.impeccable/review/
+.impeccable/mocks/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+demo-data/

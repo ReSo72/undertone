@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "undertone"
+version = "1.2.0"
+description = "Local-first app that builds playlists from what your songs mean, across Spotify, YouTube Music, Apple Music, TIDAL, Last.fm and local files."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "ReSo72" }]
+keywords = ["playlist", "lyrics", "music", "spotify", "youtube-music", "apple-music", "tidal", "llm", "pwa"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Environment :: Web Environment",
+    "Topic :: Multimedia :: Sound/Audio",
+]
+# Floors include security fixes (Starlette >= 0.49.1, h11 >= 0.16). Newer Starlette/uvicorn releases
+# need Python 3.11+, so 3.10 users get the latest compatible versions. Releases: see requirements/.
+dependencies = [
+    "starlette>=0.49.1",
+    "uvicorn>=0.34",
+    "h11>=0.16",
+    "segno>=1.6",
+]
+
+[project.optional-dependencies]
+lyrics = ["ytmusicapi>=1.8"]          # optional YouTube Music *lyrics* (unofficial; opt-in)
+keyring = ["keyring>=25"]
+local = ["mutagen>=1.47"]             # tags + embedded lyrics for the local music folder
+apple = ["cryptography>=43"]          # ES256 developer tokens for Apple Music
+all = ["ytmusicapi>=1.8", "keyring>=25", "mutagen>=1.47", "cryptography>=43"]
+# Starlette's TestClient uses httpx2 (Python 3.11+) or falls back to httpx.
+dev = ["pytest>=8", "httpx2; python_version >= '3.11'", "httpx>=0.27; python_version < '3.11'", "playwright>=1.45", "mutagen>=1.47", "cryptography>=43"]
+
+[project.scripts]
+undertone = "undertone.cli:main"
+moodlist = "undertone.cli:legacy_main"  # deprecated alias, removed in 1.2
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+undertone = ["web/static/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src"]

@@ -1,0 +1,55 @@
+# /etc/systemd/system/undertone.service — undertone in hosted mode behind cloudflared + Cloudflare Access.
+# See docs/DEPLOY.md. Install:  systemctl daemon-reload && systemctl enable --now undertone
+[Unit]
+Description=undertone (hosted, behind Cloudflare Access)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=undertone
+Group=undertone
+# Code lives in /opt/undertone (venv), data outside it in /var/lib/undertone (0700, created by systemd).
+Environment=UNDERTONE_DATA=/var/lib/undertone
+Environment=PYTHONUNBUFFERED=1
+StateDirectory=undertone
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/undertone/venv/bin/undertone web --hosted --no-browser --host 127.0.0.1 --port 8888
+Restart=on-failure
+RestartSec=5
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/undertone
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+ProtectClock=true
+ProtectHostname=true
+ProtectKernelLogs=true
+ProtectProc=invisible
+ProcSubset=pid
+RestrictRealtime=true
+RestrictSUIDSGID=true
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+PrivateUsers=true
+DevicePolicy=closed
+RemoveIPC=true
+# Never add FORWARDED_ALLOW_IPS or proxy-header options: hosted mode trusts only the configured
+# proxy addresses and verifies Cloudflare Access itself.
+
+[Install]
+WantedBy=multi-user.target

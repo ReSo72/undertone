@@ -1,0 +1,9 @@
+data/
+demo-data/
+.venv/
+.git/
+tests/
+docs/
+.impeccable/
+**/__pycache__/
+*.db

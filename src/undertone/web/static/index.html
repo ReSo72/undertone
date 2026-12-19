@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#131316">
+  <meta name="description" content="Build Spotify playlists from your Liked Songs by what the lyrics mean.">
+  <meta name="author" content="Eclipse Mods">
+  <title>Undertone</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+  <script src="/static/js/boot.js"></script>
+  <link rel="preload" href="/static/fonts/readex-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/bigshoulders-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/css/app.css">
+  <link rel="modulepreload" href="/static/js/api.js">
+  <link rel="modulepreload" href="/static/js/dom.js">
+  <link rel="modulepreload" href="/static/js/i18n.js">
+  <link rel="modulepreload" href="/static/js/i18n-en.js">
+  <link rel="modulepreload" href="/static/js/i18n-ar.js">
+  <link rel="modulepreload" href="/static/js/i18n-extra-en.js">
+  <link rel="modulepreload" href="/static/js/i18n-extra-ar.js">
+  <link rel="stylesheet" href="/static/css/extras.css">
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="rail">
+      <a class="brand" href="#/build" aria-label="Undertone">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false">
+          <rect x="3" y="9.3" width="26" height="7" rx="1" fill="#ffd23f" transform="rotate(-18 16 12.8)"/>
+          <rect x="3" y="15.7" width="26" height="7" rx="1" fill="#ff5c8a" transform="rotate(42 16 19.2)"/>
+        </svg>
+        <span class="brand-text"><span class="brand-name">Undertone</span><span class="brand-sub" id="brand-sub"></span></span>
+      </a>
+      <nav class="rail-nav" id="rail-nav" aria-label="Main"></nav>
+      <div class="rail-foot" id="rail-foot"></div>
+    </aside>
+    <main id="main" tabindex="-1" aria-busy="true"></main>
+    <footer class="app-foot"><p class="attribution" id="app-foot-note"></p></footer>
+    <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+  </div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <dialog id="dialog" class="dialog"></dialog>
+  <noscript><p class="noscript">Undertone needs JavaScript to run.</p></noscript>
+</body>
+</html>
