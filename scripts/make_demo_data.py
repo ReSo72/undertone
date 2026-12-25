@@ -1,12 +1,14 @@
 """Generate a synthetic demo library (fake artists, invented titles and lines).
 
-Used for screenshots, UI development and tests. Nothing here comes from a real
-library or real songs.
+Used for UI development and tests. Nothing here comes from a real library or, without
+--real, from real songs.
 
     python scripts/make_demo_data.py demo-data [--multi] [--covers] [--lrc]   # then: UNDERTONE_DATA=demo-data undertone web
     --multi adds songs from YouTube Music, local files and Last.fm plus placeholder connections.
     --covers gives most songs a generated abstract cover (scripts/demo_covers.py; no real artwork).
     --lrc gives some songs (English and Arabic) made-up time-synced lyrics.
+    --real uses well-known songs with their real covers instead (scripts/real_songs.py; needs the internet).
+        The README screenshots are made with --multi --real. Lyrics stay placeholders.
 """
 from __future__ import annotations
 
@@ -106,7 +108,7 @@ def rid(rng):
     return "".join(rng.choice(string.ascii_letters + string.digits) for _ in range(22))
 
 
-def add_other_platforms(con, rng):
+def add_other_platforms(con, rng, invented: bool = True):
     """Demo-only: the same songs on YouTube Music, YouTube-only songs, local files and Last.fm loves."""
     from undertone import analysis, storage
     rows = con.execute("SELECT id, name, artists, duration_ms FROM tracks").fetchall()
@@ -124,7 +126,7 @@ def add_other_platforms(con, rng):
              ("youtube", "ليالي الصيف", "ليال", "nostalgia"), ("local", "Basement Tapes", "Hollow Pines", "nostalgia"),
              ("local", "Night Bus Home", "Sami & the Night Bus", "loneliness"), ("lastfm", "Paper Kites", "Wren Okafor", "happiness"),
              ("lastfm", "Little Rooms", "June Harrow", "calm")]
-    for src, title, artist, mood in extra:
+    for src, title, artist, mood in extra if invented else ():
         sid = rid(rng)[:11]
         tid = storage.upsert_source_track(con, src, sid, title=title, artists=[artist], duration_ms=rng.randint(150, 280) * 1000,
                                           url=f"https://music.youtube.com/watch?v={sid}" if src == "youtube" else None,
@@ -223,7 +225,8 @@ def demo_connections(data_dir: Path):
                                         "lastfm": {"username": "demo-listener"}}})
 
 
-def main(out_dir: str, n: int = 160, seed: int = 7, multi: bool = False, covers: bool = False, lrc: bool = False):
+def main(out_dir: str, n: int = 160, seed: int = 7, multi: bool = False, covers: bool = False, lrc: bool = False,
+         real: bool = False):
     os.environ["UNDERTONE_DATA"] = str(Path(out_dir).resolve())
     from undertone import analysis, config, storage
     db = config.db_path()
@@ -236,7 +239,13 @@ def main(out_dir: str, n: int = 160, seed: int = 7, multi: bool = False, covers:
     now = time.time()
     lang_weights = [("en", 0.52), ("ar", 0.3), ("es", 0.07), ("fr", 0.06), ("tr", 0.05)]
     used = set()
-    for i in range(n):
+    by_mood = {}
+    if real:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import real_songs
+        n = len(real_songs.SONGS)
+        by_mood = real_songs.fill(con, rng, now, rid, lrc_text)
+    for i in range(0 if real else n):
         lang = rng.choices([l for l, _ in lang_weights], [w for _, w in lang_weights])[0]
         main_mood = rng.choice(moods_list)
         artist = rng.choice(ARTISTS[lang])
@@ -289,16 +298,16 @@ def main(out_dir: str, n: int = 160, seed: int = 7, multi: bool = False, covers:
                                         ["party", "happiness", "empowerment"], 9)):
         con.execute("INSERT INTO playlists(spotify_id,name,description,prompt,track_ids,url,public,cover_set,colors,"
                     "created_at) VALUES(?,?,?,?,?,?,0,1,?,?)",
-                    (rid(rng), name, "Made with undertone", prompt, json.dumps(ids[:18]),
+                    (rid(rng), name, "Made with undertone", prompt, json.dumps([t for m in colors for t in by_mood.get(m, [])][:18] or ids[:18]),
                      "https://open.spotify.com/", json.dumps(colors), now - days * 86400))
     con.commit()
     config.save_settings({"client_id": "0" * 32, "onboarded": True, "provider": "anthropic"})
     if multi:
-        add_other_platforms(con, rng)
+        add_other_platforms(con, rng, invented=not real)
         demo_connections(config.data_dir())
-    if lrc:
+    if lrc and not real:
         add_synced_lyrics(con, seed)
-    if covers:
+    if covers and not real:
         add_covers(con, seed)
     print(f"demo library with {n} songs written to {config.data_dir()}" + (" (several platforms)" if multi else ""))
 
@@ -306,4 +315,4 @@ def main(out_dir: str, n: int = 160, seed: int = 7, multi: bool = False, covers:
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     main(args[0] if args else "demo-data", multi="--multi" in sys.argv, covers="--covers" in sys.argv,
-         lrc="--lrc" in sys.argv)
+         lrc="--lrc" in sys.argv, real="--real" in sys.argv)

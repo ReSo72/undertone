@@ -56,7 +56,7 @@ Created by **ReSo7200**: [git.eclipsemods.com/ReSo7200](https://git.eclipsemods.
 <img src="docs/screenshots/library-empty-mobile-dark-en.png" width="200" alt="The library's empty state when no song matches the search, with a Reset filters button">
 </p>
 
-> The screenshots use a **synthetic demo library**: invented artists, titles and lyrics, and generated abstract covers (no real artwork), made by `scripts/make_demo_data.py`.
+> The screenshots show a **demo library of well-known songs** with their real covers, made by `scripts/make_demo_data.py --real`. It is nobody's own library, and the lyrics in it are placeholder lines. Covers belong to their owners.
 
 ## Contents
 
@@ -423,7 +423,7 @@ src/undertone/
 python -m venv .venv && .venv/bin/pip install -e ".[all,dev]"
 python -m playwright install chromium          # for the browser smoke test (optional)
 pytest                                         # unit, API and headless-browser tests
-python scripts/make_demo_data.py demo-data --multi --covers --lrc   # synthetic library: several platforms, generated covers, synced lyrics
+python scripts/make_demo_data.py demo-data --multi --real   # demo library of well-known songs (or --multi --covers --lrc: invented songs, no internet needed)
 UNDERTONE_DATA=demo-data UNDERTONE_LAUNCH_TOKEN=shots undertone web --port 8899
 UNDERTONE_LAUNCH_TOKEN=shots python scripts/screenshots.py http://127.0.0.1:8899 docs/screenshots --readme   # the README set
 ```

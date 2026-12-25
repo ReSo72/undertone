@@ -1,6 +1,6 @@
 """Capture UI screenshots with Playwright against a running undertone (use the demo data!).
 
-    python scripts/make_demo_data.py demo-data --multi --covers --lrc
+    python scripts/make_demo_data.py demo-data --multi --real
     UNDERTONE_DATA=demo-data UNDERTONE_LAUNCH_TOKEN=shots undertone web --no-browser --port 8899
     UNDERTONE_LAUNCH_TOKEN=shots python scripts/screenshots.py http://127.0.0.1:8899 docs/screenshots [--quick]
 
